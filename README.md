@@ -13,8 +13,12 @@
 | Skill | 用途 | 适合 |
 |---|---|---|
 | [`gzh-warm-template`](skills/gzh-warm-template/) | 深度长文暖纸版式：暖纸底 + 陶土点缀 + 深色标题条 + 大量留白 | 观点长文、方法论沉淀、书籍/人物解读 |
+| [`doubao-remote-agent`](skills/doubao-remote-agent/) | 把本机豆包 CLI 当第二个 AI 用：单次任务、管道喂料、19 个模型交叉评审 | 想让两个 AI 分工的人 |
+| [`doubao-ecom-image`](skills/doubao-ecom-image/) | 电商作图全流程：主图、场景图、卖点对比图、单字改价 | 电商商家、需要批量出商品图 |
+| [`doubao-media-image`](skills/doubao-media-image/) | 自媒体配图：公众号封面 2.65:1、中文信息海报、小红书贴图 | 公众号/小红书作者 |
+| [`doubao-shortdrama-kit`](skills/doubao-shortdrama-kit/) | 短剧/短片前期包：剧本结构化、拍制时间轴、角色一致性、竖版封面 | 想做短片但没有团队 |
 
-> 陆续更新中。下一个计划开源：Skill 团队稿版式（翡翠绿）、选题雷达筛选模型。
+> 2026-12-05 新增四个豆包 Skill：远程指挥、电商作图、自媒体配图、短剧物料。它们的共同前提是：**豆包 CLI 已装好并登录**（`doubao auth status --verify`）。
 
 ---
 
