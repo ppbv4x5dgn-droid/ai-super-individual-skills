@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 中间产物
+*_class.html
+inner.html
+mmbiz.json
+img_order.json
+
+# 本地素材（体积大，不进仓库）
+assets/
+shots/*.png
+!shots/.gitkeep
+
+# macOS
+.DS_Store
