@@ -12,7 +12,7 @@
 
 | Skill | 用途 | 适合 |
 |---|---|---|
-| [`warm-gzh-template`](skills/warm-gzh-template/) | 深度长文暖纸版式：暖纸底 + 陶土点缀 + 深色标题条 + 大量留白 | 观点长文、方法论沉淀、书籍/人物解读 |
+| [`gzh-warm-template`](skills/gzh-warm-template/) | 深度长文暖纸版式：暖纸底 + 陶土点缀 + 深色标题条 + 大量留白 | 观点长文、方法论沉淀、书籍/人物解读 |
 
 > 陆续更新中。下一个计划开源：Skill 团队稿版式（翡翠绿）、选题雷达筛选模型。
 
@@ -22,7 +22,7 @@
 
 ```bash
 git clone https://github.com/ppbv4x5dgn-droid/ai-super-individual-skills.git
-cd ai-super-individual-skills/skills/warm-gzh-template
+cd ai-super-individual-skills/skills/gzh-warm-template
 cat SKILL.md          # 先读规范，再动手
 ```
 

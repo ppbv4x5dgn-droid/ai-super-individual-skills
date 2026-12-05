@@ -80,7 +80,7 @@ python3 scripts/inline_style.py article_class.html inner.html
 ## 目录结构
 
 ```
-warm-gzh-template/
+gzh-warm-template/
 ├── SKILL.md                    # 完整规范：视觉、组件、流程、铁律、实测清单
 ├── templates/
 │   └── build_skeleton.py       # HTML 骨架生成器，改 CFG 即可
