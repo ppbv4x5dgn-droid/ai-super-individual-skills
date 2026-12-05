@@ -64,6 +64,8 @@ python3 scripts/inline_style.py article_class.html inner.html
 
 图片规格：封面 `1536×580`，正文图 `1536×940`。照片走 JPEG q90 `subsampling=0`，UI 截图走 PNG，**不双份输出**。
 
+配图有两个通道，有哪个用哪个，别卡在这一步：装了豆包 CLI（`doubao`）就用它出图，**零水印**、比例可精确指定；没装就用 WorkBuddy 内置的 `ImageGen`，出图质量一样，但要记得**右下角有水印带，必须裁掉**（具体裁法见 `SKILL.md` 的「配图生产流程」）。
+
 ---
 
 ## 四条技术铁律（都是真踩过的）
