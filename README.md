@@ -17,6 +17,7 @@
 | [`doubao-ecom-image`](skills/doubao-ecom-image/) | 电商作图全流程：主图、场景图、卖点对比图、单字改价 | 电商商家、需要批量出商品图 |
 | [`doubao-media-image`](skills/doubao-media-image/) | 自媒体配图：公众号封面 2.65:1、中文信息海报、小红书贴图 | 公众号/小红书作者 |
 | [`doubao-shortdrama-kit`](skills/doubao-shortdrama-kit/) | 短剧/短片前期包：剧本结构化、拍制时间轴、角色一致性、竖版封面 | 想做短片但没有团队 |
+| [`kids-english-cartoon`](skills/kids-english-cartoon/) | 英语儿童卡通动物故事：15–20 秒单集、37 词英文口播稿、5 镜提示词、儿童卡通画风 | 做低龄英语启蒙短视频的人 |
 
 > 2026-12-05 新增四个豆包 Skill：远程指挥、电商作图、自媒体配图、短剧物料。它们的共同前提是：**豆包 CLI 已装好并登录**（`doubao auth status --verify`）。
 
