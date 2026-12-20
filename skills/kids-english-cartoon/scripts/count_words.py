@@ -8,7 +8,7 @@
 
 口径:
   - 单词 = 字母/数字串，带撇号缩写算 1 个词（I'm = 1）
-  - 去掉 [0-3s] 这类时间标记后再计数
+  - 去掉 [0-3s] 这类时间标记与 [舞台提示；--dialogue 时再去掉行首角色名（Cat:）
   - 时长估算 = 词数 / wps + pause * 句数 + extra_pause（默认 wps=2.25, pause=0.15s, extra_pause=0）
   - 可用 --extra-pause 额外计入总留白秒数（默认 0）
   - 目标区间默认 15–20 秒
@@ -20,10 +20,13 @@ import sys
 
 WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?")
 SENT_SPLIT_RE = re.compile(r"(?<=[.!?])[\"'”’]?\s+|\n+")
+DIALOGUE_SPEAKER_RE = re.compile(r"^[ \t]*[A-Za-z][A-Za-z .'\-]{0,22}:[ \t]*", re.M)
 
 
-def analyze(text, wps=2.25, pause=0.15, max_sentence_words=7, extra_pause=0.0):
-    cleaned = re.sub(r"\[[^\]]*\]", " ", text)          # 去 [0-3s] 标记
+def analyze(text, wps=2.25, pause=0.15, max_sentence_words=7, extra_pause=0.0, dialogue=False):
+    cleaned = re.sub(r"\[[^\]]*\]", " ", text)          # 去 [0-3s] 标记与舞台提示
+    if dialogue:
+        cleaned = DIALOGUE_SPEAKER_RE.sub("", cleaned)    # 去 "Cat:" 这类角色名
     cleaned = re.sub(r"[^A-Za-z0-9'\s.!?,;:\"\-]", " ", cleaned)  # 去中文/符号
     sentences = [s.strip() for s in SENT_SPLIT_RE.split(cleaned) if WORD_RE.search(s)]
     sentences = [s for s in sentences if WORD_RE.search(s)]
@@ -53,6 +56,7 @@ def main():
     ap.add_argument("--wps", type=float, default=2.25)
     ap.add_argument("--pause", type=float, default=0.15)
     ap.add_argument("--extra-pause", type=float, default=0.0, help="额外总停顿秒数（留白/停顿）")
+    ap.add_argument("--dialogue", action="store_true", help="对白稿：忽略行首角色名（Cat:）后再计数")
     ap.add_argument("--min", type=float, default=15.0)
     ap.add_argument("--max", type=float, default=20.0)
     ap.add_argument("--json", action="store_true")
@@ -64,7 +68,7 @@ def main():
     else:
         text = args.text
 
-    r = analyze(text, args.wps, args.pause, extra_pause=args.extra_pause)
+    r = analyze(text, args.wps, args.pause, extra_pause=args.extra_pause, dialogue=args.dialogue)
     ok = args.min <= r["est_seconds"] <= args.max
     r["target"] = [args.min, args.max]
     r["in_range"] = ok

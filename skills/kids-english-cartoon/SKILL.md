@@ -71,7 +71,11 @@ description: 制作英语儿童卡通动物故事短视频：15-20秒单集选�
 python3 <技能目录>/scripts/count_words.py --file <本集英文文稿路径>
 # 或直接传文本
 python3 <技能目录>/scripts/count_words.py --text "Bear is grumpy. VERY grumpy!"
+# 角色对白稿（Cat: ... 每行一个角色，[动作提示] 不配音）
+python3 <技能目录>/scripts/count_words.py --dialogue --text "<对白稿>"
 ```
+
+- 对白稿约定：`Speaker: 台词` 每行一句；`[ ... ]` 内为动作/音效舞台提示，不配音且不计词；`--dialogue` 会自动去掉行首角色名与方括号再计词，句长只量念出来的台词。
 
 - 要求输出 `in_range: true`（15–20s）且无 `long_sentences`。
 - 不达标只改动作句 / Twist 句：超时删重复动作，不足加一个可见动作；不硬塞形容词。
