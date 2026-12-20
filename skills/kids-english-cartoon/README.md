@@ -54,6 +54,7 @@ python3 scripts/count_words.py --file episode.txt --json
 | `SKILL.md` | 硬规格 + Step 0–5 工作流 + 输出格式 + 8 条 Gotchas |
 | `scripts/count_words.py` | 词数校验与时长估算（标准库，无依赖） |
 | `references/season-1-topics.md` | 第一季 12 集选题（情绪 / 朋友分享 / 自然 / 勇气 4 单元 × 3 集）+ 避免重复梗清单 |
+| `references/season-2-topics.md` | 互动第二季 12 集选题（猜/做/找/选 4 玩法 × 3 集；每集 ≥3 动物、互动停顿、反转机制清单） |
 | `references/style-and-shot.md` | 三套儿童画风、提示词拼接公式、5 镜节奏、词数速查 |
 | `references/example-episode.md` | A1 Grumpy Bear 完整样例：英文稿 + 中文对照 + 句型卡 + 5 镜提示词 |
 | `references/story-studio-bridge.md` | 与 story-studio 的边界与复用规则（配音 / Coli / 剪映草稿） |

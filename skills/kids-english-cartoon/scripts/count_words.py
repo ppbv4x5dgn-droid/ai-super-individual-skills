@@ -9,7 +9,8 @@
 口径:
   - 单词 = 字母/数字串，带撇号缩写算 1 个词（I'm = 1）
   - 去掉 [0-3s] 这类时间标记后再计数
-  - 时长估算 = 词数 / wps + pause * 句数（默认 wps=2.25, pause=0.15s）
+  - 时长估算 = 词数 / wps + pause * 句数 + extra_pause（默认 wps=2.25, pause=0.15s, extra_pause=0）
+  - 互动季用 --extra-pause 2.4 计入 2 处 × 1.2s 互动留白
   - 目标区间默认 15–20 秒
 """
 import argparse
@@ -21,7 +22,7 @@ WORD_RE = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z]+)?")
 SENT_SPLIT_RE = re.compile(r"(?<=[.!?])[\"'”’]?\s+|\n+")
 
 
-def analyze(text, wps=2.25, pause=0.15, max_sentence_words=7):
+def analyze(text, wps=2.25, pause=0.15, max_sentence_words=7, extra_pause=0.0):
     cleaned = re.sub(r"\[[^\]]*\]", " ", text)          # 去 [0-3s] 标记
     cleaned = re.sub(r"[^A-Za-z0-9'\s.!?,;:\"\-]", " ", cleaned)  # 去中文/符号
     sentences = [s.strip() for s in SENT_SPLIT_RE.split(cleaned) if WORD_RE.search(s)]
@@ -31,13 +32,14 @@ def analyze(text, wps=2.25, pause=0.15, max_sentence_words=7):
     longest = max(sent_word_counts, default=0)
     long_sentences = [s for s, n in zip(sentences, sent_word_counts) if n > max_sentence_words]
     total = len(words)
-    est = round(total / wps + pause * len(sentences), 1)
+    est = round(total / wps + pause * len(sentences) + extra_pause, 1)
     return {
         "words": total,
         "sentences": len(sentences),
         "est_seconds": est,
         "wps": wps,
         "pause_per_sentence": pause,
+        "extra_pause": extra_pause,
         "max_sentence_words": longest,
         "long_sentences": long_sentences,
     }
@@ -50,6 +52,7 @@ def main():
     src.add_argument("--file", default="")
     ap.add_argument("--wps", type=float, default=2.25)
     ap.add_argument("--pause", type=float, default=0.15)
+    ap.add_argument("--extra-pause", type=float, default=0.0, help="额外总停顿秒数（如互动留白）")
     ap.add_argument("--min", type=float, default=15.0)
     ap.add_argument("--max", type=float, default=20.0)
     ap.add_argument("--json", action="store_true")
@@ -61,7 +64,7 @@ def main():
     else:
         text = args.text
 
-    r = analyze(text, args.wps, args.pause)
+    r = analyze(text, args.wps, args.pause, extra_pause=args.extra_pause)
     ok = args.min <= r["est_seconds"] <= args.max
     r["target"] = [args.min, args.max]
     r["in_range"] = ok
