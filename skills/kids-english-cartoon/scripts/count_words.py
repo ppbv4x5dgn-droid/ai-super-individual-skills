@@ -10,7 +10,7 @@
   - 单词 = 字母/数字串，带撇号缩写算 1 个词（I'm = 1）
   - 去掉 [0-3s] 这类时间标记后再计数
   - 时长估算 = 词数 / wps + pause * 句数 + extra_pause（默认 wps=2.25, pause=0.15s, extra_pause=0）
-  - 互动季用 --extra-pause 2.4 计入 2 处 × 1.2s 互动留白
+  - 可用 --extra-pause 额外计入总留白秒数（默认 0）
   - 目标区间默认 15–20 秒
 """
 import argparse
@@ -52,7 +52,7 @@ def main():
     src.add_argument("--file", default="")
     ap.add_argument("--wps", type=float, default=2.25)
     ap.add_argument("--pause", type=float, default=0.15)
-    ap.add_argument("--extra-pause", type=float, default=0.0, help="额外总停顿秒数（如互动留白）")
+    ap.add_argument("--extra-pause", type=float, default=0.0, help="额外总停顿秒数（留白/停顿）")
     ap.add_argument("--min", type=float, default=15.0)
     ap.add_argument("--max", type=float, default=20.0)
     ap.add_argument("--json", action="store_true")
