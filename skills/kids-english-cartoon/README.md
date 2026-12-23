@@ -57,6 +57,8 @@ python3 scripts/count_words.py --file episode.txt --json
 | `references/season-2-topics.md` | 追逐反转季 12 集选题（机智脱身 / 地形反杀 / 意外帮手 × 4 集；每集 ≥3 动物、小动物反杀逃走的反转清单） |
 | `references/season-1-scripts.md` | 第一季 12 集完整逐字稿 + 分镜脚本（英文稿 / 中文对照 / 句型卡 / 5 镜×12 提示词） |
 | `references/season-2-scripts.md` | 第二季（追逐反转季）12 集角色对白版逐字稿 + 分镜脚本（60 镜提示词，实测 16.3–19.9s；`--dialogue` 校验） |
+| `references/season-3-topics.md` | 第三季「听错啦！Oops, Misheard!」最小对立对选题（4 单元 × 3 集，sheep/sleep 等 12 组易混词） |
+| `references/season-3-scripts.md` | 第三季 12 集角色对白稿 + 分镜脚本（60 镜提示词，实测 16.8–19.9s；`--dialogue` 校验） |
 | `references/style-and-shot.md` | 三套儿童画风、提示词拼接公式、5 镜节奏、词数速查 |
 | `references/example-episode.md` | A1 Grumpy Bear 完整样例：英文稿 + 中文对照 + 句型卡 + 5 镜提示词 |
 | `references/story-studio-bridge.md` | 与 story-studio 的边界与复用规则（配音 / Coli / 剪映草稿） |

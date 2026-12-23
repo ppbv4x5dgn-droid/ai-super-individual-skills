@@ -55,7 +55,7 @@ description: 制作英语儿童卡通动物故事短视频：15-20秒单集选�
 
 ### Step 1：选题（系列或单集）
 
-- **系列**：第一季（4 单元 × 3 集：情绪 / 朋友分享 / 自然 / 勇气）见 `references/season-1-topics.md`；第二季「追逐反转季」（机智脱身 / 地形反杀 / 意外帮手 3 套路 × 4 集，每集 ≥3 动物、追捕者吃瘪、小动物逃走）见 `references/season-2-topics.md`。新一季换主角、换反转机制，不复用旧梗。两季完整成品稿（各 12 集逐字稿 + 中文对照 + 句型卡 + 60 镜提示词）见 `references/season-1-scripts.md` / `references/season-2-scripts.md`，可直接当格式样例与续写底稿。
+- **系列**：第一季（4 单元 × 3 集：情绪 / 朋友分享 / 自然 / 勇气）见 `references/season-1-topics.md`；第二季「追逐反转季」（机智脱身 / 地形反杀 / 意外帮手 3 套路 × 4 集，每集 ≥3 动物、追捕者吃瘪、小动物逃走）见 `references/season-2-topics.md`。新一季换主角、换反转机制，不复用旧梗。三季完整成品稿（各 12 集逐字稿 + 中文对照 + 句型卡 + 60 镜提示词）见 `references/season-1-scripts.md` / `references/season-2-scripts.md` / `references/season-3-scripts.md`，可直接当格式样例与续写底稿。第三季「听错啦！Oops, Misheard!」为最小对立对误会季（每集一组易混词，如 sheep/sleep、cake/lake），选题见 `references/season-3-topics.md`。
 - **单集**：按「动物 + 一个小麻烦 + 画面反转」出新题；先查 season-1 避免角色/反转撞车。
 - **选题卡字段（表格一行）**：`编号 | 英文标题 | 主角·场景 | 核心句型 | 剧情+反转 | 目标词数/时长`。
 
